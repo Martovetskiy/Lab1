@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/src/main/kotlin/builder/UserBuilder.kt">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/src/main/kotlin/builder/UserBuilder.kt" />
+              <option name="originalContent" value="&#10;" />
+              <option name="updatedContent" value="package builder&#10;&#10;import model.User&#10;&#10;/**&#10; * Базовый интерфейс для строителей пользователей&#10; */&#10;interface UserBuilder {&#10;    fun build(): User&#10;}&#10;&#10;/**&#10; * Результат операции построения пользователя&#10; */&#10;sealed class UserBuildResult {&#10;    data class Success(val user: User) : UserBuildResult()&#10;    data class Error(val exception: Exception) : UserBuildResult()&#10;}&#10;&#10;/**&#10; * Безопасный интерфейс для строителей с обработкой ошибок&#10; */&#10;interface SafeUserBuilder {&#10;    fun buildSafely(): UserBuildResult&#10;}&#10;&#10;/**&#10; * Расширение для добавления безопасного построения к любому UserBuilder&#10; */&#10;fun UserBuilder.buildSafely(): UserBuildResult {&#10;    return try {&#10;        UserBuildResult.Success(build())&#10;    } catch (e: Exception) {&#10;        UserBuildResult.Error(e)&#10;    }&#10;}" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
